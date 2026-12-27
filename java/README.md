@@ -1,6 +1,6 @@
 # HiTechCloud Managed DNS — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-managed-dns:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-managed-dns:0.2.0` (Java 17+).
 
 ```java
 ManagedDnsClient client = ClientOptions.builder()
