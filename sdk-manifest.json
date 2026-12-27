@@ -1,0 +1,90 @@
+{
+  "key": "managed-dns",
+  "title": "HiTechCloud Managed DNS",
+  "summary_en": "Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token.",
+  "summary_vi": "DNS quản trị có thẩm quyền: đọc zone và quản lý RRset bằng token API của khách.",
+  "products": [],
+  "portal": "https://portal-dns.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/",
+  "base_url": "https://dns-api.hitechcloud.vn/api/v1",
+  "env_prefix": "HITECHCLOUD_MANAGED_DNS",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hitechcloud_dns_<43 chars base64url>"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"ok\":false,\"error\":\"<code>\"} (422 input errors add \"field\"; DNS rejections: {\"ok\":false,\"error\":\"dns_rejected\",\"detail\":\"…\"}). Success: {\"ok\":true,\"data\":…}",
+  "endpoints": [
+    {
+      "id": "listZones",
+      "group": "zones",
+      "method": "GET",
+      "path": "/zones",
+      "summary_en": "List the customer's zones visible to the token (limited to the token's zone list if set).",
+      "summary_vi": "Danh sách zone của khách mà token được xem (giới hạn theo danh sách zone của token nếu có).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getZone",
+      "group": "zones",
+      "method": "GET",
+      "path": "/zones/{zone}",
+      "summary_en": "Zone detail by name: service, nameservers, RRsets, record count, serial, DNSSEC, transfer settings; verification TXT if pending.",
+      "summary_vi": "Chi tiết zone theo tên: dịch vụ, nameserver, RRset, số bản ghi, serial, DNSSEC, cấu hình transfer; TXT xác minh nếu đang chờ.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "patchRrsets",
+      "group": "zones",
+      "method": "PATCH",
+      "path": "/zones/{zone}/rrsets",
+      "summary_en": "Create/replace/delete RRsets (1-50 per call); an empty records array deletes the RRset. Returns the updated zone. Requires a write token.",
+      "summary_vi": "Tạo/thay/xoá RRset (1–50 mỗi lần); records rỗng = xoá RRset. Trả zone sau khi sửa. Cần token quyền ghi.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "rrsets",
+          "type": "array<object>",
+          "required": true,
+          "description": "1-50 items {name (relative or FQDN; @ = apex), type (A|AAAA|CNAME|MX|TXT|NS|SRV|CAA|PTR|TLSA|SSHFP|DS|HTTPS|SVCB), ttl?, records: string[] (max 100; empty = delete)}. NS/CNAME/DS at apex are system-managed."
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "verifyZone",
+      "group": "zones",
+      "method": "POST",
+      "path": "/zones/{zone}/verify",
+      "summary_en": "Check ownership of a pending zone (TXT record or NS delegation) and activate it on success. Requires a write token.",
+      "summary_vi": "Kiểm tra quyền sở hữu zone đang chờ (bản ghi TXT hoặc uỷ quyền NS) và kích hoạt nếu đạt. Cần token quyền ghi.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "300 requests/min per IP, 120 requests/min per token, 20 failed authentications/min per IP (429 rate_limited). Body max 256 KiB.",
+  "rate_limits_vi": "300 lượt/phút/IP, 120 lượt/phút/token, 20 lần xác thực sai/phút/IP (429 rate_limited). Body tối đa 256 KiB.",
+  "sandbox": false
+}
