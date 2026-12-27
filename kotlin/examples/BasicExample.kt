@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_MANAGED_DNS_KEY.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-managed-dns-kotlin:0.2.0.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-managed-dns-kotlin:0.2.1.
 package vn.hitechcloud.kotlin.manageddns.examples
 
 import kotlinx.coroutines.runBlocking
