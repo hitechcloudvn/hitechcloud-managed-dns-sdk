@@ -37,7 +37,7 @@ const (
 	EnvKey    = "HITECHCLOUD_MANAGED_DNS_KEY"
 	EnvSecret = "HITECHCLOUD_MANAGED_DNS_SECRET"
 	// Version of this SDK.
-	Version = "0.2.0"
+	Version = "0.2.1"
 	// UserAgent sent with every request.
 	UserAgent = "hitechcloud-managed-dns-go/" + Version
 )
