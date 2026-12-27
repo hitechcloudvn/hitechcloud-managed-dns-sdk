@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Managed DNS. Async (Tokio + reqwest with rustl
 
 ```toml
 [dependencies]
-hitechcloud-managed-dns = "0.1"
+hitechcloud-managed-dns = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

@@ -7,7 +7,7 @@
 
 Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token.
 
-Official SDKs for **HiTechCloud Managed DNS** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 4 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud Managed DNS** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 4 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -30,18 +30,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/releases/download/v0.1.0/hitechcloud-managed-dns-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-managed-dns @ git+https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/releases/download/v0.2.0/hitechcloud-managed-dns-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-managed-dns @ git+https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/managed-dns-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/managed-dns-sdk)) |
-| Java 17+ | download `hitechcloud-managed-dns-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-managed-dns:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.ManagedDns.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.ManagedDns` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-managed-dns", git: "https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-managed-dns-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-managed-dns:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.ManagedDns.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.ManagedDns` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-managed-dns", git: "https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-managed-dns` ([crates.io](https://crates.io/crates/hitechcloud-managed-dns)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-managed-dns-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk.git", from: "0.2.0")`, product `HiTechCloudManagedDns` |
+| Dart 3.3+ / Flutter | `hitechcloud_managed_dns: {git: {url: https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_managed_dns` once on pub.dev) |
 
 ## Quick start
 
@@ -70,7 +73,28 @@ client, err := manageddns.NewClient(manageddns.Options{}) // reads HITECHCLOUD_M
 result, err := client.Zones.ListZones(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = ManagedDns() // reads HITECHCLOUD_MANAGED_DNS_*
+val result = client.zones.listZones() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try ManagedDns() // reads HITECHCLOUD_MANAGED_DNS_*
+let result = try await client.zones.listZones()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = ManagedDns(); // reads HITECHCLOUD_MANAGED_DNS_*
+final result = await client.zones.listZones();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 
