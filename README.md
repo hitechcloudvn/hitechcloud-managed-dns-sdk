@@ -1,32 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Managed DNS SDK: Read zones and patch DNS record sets of HiTechCloud Managed DNS from 11 languages"></p>
 
 # HiTechCloud Managed DNS SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for HiTechCloud Managed DNS, an authoritative DNS service with an API token per customer. For teams that change records from deployment scripts or automate certificate validation. You need a token with read or write scope from the DNS portal.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-managed-dns-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-managed-dns-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="A small and focused API: List zones; Read a zone; Patch record sets; Verify a zone; One API in 11 languages; Careful retries"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Create a token → Read the zone → Patch → Check"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-managed-dns-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Authoritative managed DNS: read zones and manage RRsets programmatically with a per-customer API token.
-
-Official SDKs for **HiTechCloud Managed DNS** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 4 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://dns-api.hitechcloud.vn/api/v1` |
-| Authentication | `Authorization: Bearer hitechcloud_dns_<43 chars base64url>` |
+| Authentication | Bearer token: `hitechcloud_dns_…` |
 | Portal (keys, settings) | <https://portal-dns.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/> |
 | Laravel package | [hitechcloudvn/hitechcloud-managed-dns-laravel](https://github.com/hitechcloudvn/hitechcloud-managed-dns-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_MANAGED_DNS_URL` | Base URL (default `https://dns-api.hitechcloud.vn/api/v1`) |
-| `HITECHCLOUD_MANAGED_DNS_KEY` | API key (hitechcloud_dns_<43 chars base64url>) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Authorization: Bearer hitechcloud_dns_…. Tokens are created by the customer in the portal (shown once), access read or write, optional zone list, optional IP allow-list (exact IPs, comma-separated), optional expiry. The service plan must allow API access. Invalid/expired/IP-mismatch tokens all return 401 invalid_token; read-only tokens on write calls return 403 token_read_only.
 
 ## Install
 
@@ -96,6 +95,17 @@ final result = await client.zones.listZones();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_MANAGED_DNS_URL` | Base URL (default `https://dns-api.hitechcloud.vn/api/v1`) |
+| `HITECHCLOUD_MANAGED_DNS_KEY` | API key: `hitechcloud_dns_…` |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Tokens are created in the portal and shown once. Each has read or write access and can be limited to certain zones, to exact IP addresses and to an expiry date. Your plan must allow API access. An invalid, expired or wrong-IP token returns `401 invalid_token`; a read-only token on a write call returns `403 token_read_only`.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -110,6 +120,7 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"ok":false,"error":"<code>"} (422 input errors add "field"; DNS rejections: {"ok":false,"error":"dns_rejected","detail":"…"}). Success: {"ok":true,"data":…}`.
+
 ## Limits
 
 300 requests/min per IP, 120 requests/min per token, 20 failed authentications/min per IP (429 rate_limited). Body max 256 KiB.
@@ -125,3 +136,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
