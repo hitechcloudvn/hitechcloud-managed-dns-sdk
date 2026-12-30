@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-managed-dns-sdk-vi.pptx) · [PDF](hitechclo
 | Bản phát hành phải chờ người sửa bản ghi | Job triển khai tự sửa bản ghi |
 | Năm bản ghi phải sửa lần lượt | Một lời gọi sửa được tới 50 RRset |
 | Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
-| Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## API nhỏ, làm đúng một việc
 

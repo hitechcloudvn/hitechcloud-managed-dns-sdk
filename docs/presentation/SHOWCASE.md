@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-managed-dns-sdk-en.pptx) · [PDF](hitechcloud
 | A release waits until someone edits the record | The deployment job patches the record set itself |
 | Five records are changed one after the other | Up to 50 record sets travel in one call |
 | Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
-| Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## A small and focused API
 
